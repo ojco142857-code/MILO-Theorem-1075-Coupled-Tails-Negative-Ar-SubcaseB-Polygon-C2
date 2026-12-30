@@ -1,0 +1,39 @@
+TEOREMA #1075 DE MILO — VERIFICACIÓN FINAL EN LEAN 4.36.0 + MATHLIB
+====================================================================
+
+Fecha (Honda, Tolima): 2026-12-29
+Autor: Guillermo Antonio Rojas Avilés (MILO — https://cuadradosmagicos3x3.com/)
+Carpeta: 148_Teorema_1075_Colas_Acopladas_SubcasoB
+Identificador formal: CuadradosMagicos3x3.Nivel3.Seccion8_70.colas_acopladas_ar_negativo_subcaso_B
+Fuente original: FORMAL_N3/PoligonoAcopladoSubcasoB_8_70.lean (Sección 8.70, L57–L92)
+
+1. COMPILACIÓN LEAN 4.36.0 + MATHLIB (EN SERIE: LEAN_NUM_THREADS=1, -j 1)
+-------------------------------------------------------------------------
+- Archivo 1: Teorema1075ColasAcopladas.lean -> EXIT_CODE_1 = 0
+- Archivo 2: Teorema1075ColasAcopladasVerificado.lean -> EXIT_CODE_2 = 0
+- Procesos Lean activos tras finalizar: LEAN_ACTIVOS = 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+
+2. DECLARACIONES CERTIFICADAS Y AXIOMAS (#print axioms)
+-------------------------------------------------------
+- CuadradosMagicos3x3.Nivel3.Seccion8_70.colas_acopladas_ar_negativo_subcaso_B
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1075Verificado.motor1_ley_escalon_k_y_cierre_borde_m4FGq_1075
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1075Verificado.motor2_disjuncion_franja_estrecha_y_suma_acoplada_1075
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1075Verificado.motor3_techo_cuadrado_completado_176_en_cola_negativa_1075
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1075Verificado.motor4_testigo_interior_y_necesidad_hipotesis_1075
+  Axiomas: [propext, Quot.sound]
+- MILO.Teorema1075Verificado.teorema_maestro_1075
+  Axiomas: [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACIÓN INDEPENDIENTE EN PYTHON/SYMPY Y COMPILACIÓN PDF (MIKTEX)
+------------------------------------------------------------------------
+- Python/SymPy exacto (testigo interior (1,3,1,1,-13,-3), techo 176 y contraejemplos): SYMPY_ALL_OK
+- MiKTeX vía PRUEBAS/compilar_pdfs_teorema.py: ALL_OK=True (Artículo: 4 págs., Demostración Completa: 5 págs., undef=0, overfull=0, pagebreaks=0, floats=0, md_bold=0)
+
+4. DELIMITACIÓN HONESTA DEL ALCANCE
+-----------------------------------
+Cierra incondicionalmente el borde a_r <= -4 F G_q y confina la cola a_r <= -3 F G_q al corredor -5 F G_r < a_q < -3 F G_r con M_q < 0, 2 F^2 z^2 < G_q G_r y techo cuadrático < 176 en Subcaso B de c = 2. No cierra por sí solo el interior restante del polígono (a_q, a_r), el cierre global de N3 ni el problema 9/9 con omega(E) >= 4.

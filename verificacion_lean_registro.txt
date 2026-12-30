@@ -1,0 +1,21 @@
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
+0
+--- SALIDA Teorema1075ColasAcopladas.lean ---
+'CuadradosMagicos3x3.Nivel3.Seccion8_70.colas_acopladas_ar_negativo_subcaso_B' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- SALIDA Teorema1075ColasAcopladasVerificado.lean ---
+'MILO.Teorema1075Verificado.motor1_ley_escalon_k_y_cierre_borde_m4FGq_1075' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1075Verificado.motor2_disjuncion_franja_estrecha_y_suma_acoplada_1075' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1075Verificado.motor3_techo_cuadrado_completado_176_en_cola_negativa_1075' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1075Verificado.motor4_testigo_interior_y_necesidad_hipotesis_1075' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema1075Verificado.teorema_maestro_1075' depends on axioms: [propext, Classical.choice, Quot.sound]

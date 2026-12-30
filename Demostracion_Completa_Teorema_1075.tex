@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostración completa del Teorema \#1075 de MILO}\\[4pt]
+{\large Colas acopladas en $a_r \le 0$ del polígono de Subcaso B (\path{colas_acopladas_ar_negativo_subcaso_B})}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avilés}\\
+{\small MILO, Honda, Tolima, Colombia — \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\section{Introducción y alcance del resultado}
+
+En el problema del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, nueve entradas distintas y primitivas con las ocho sumas mágicas iguales a $3E$), los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) están cerrados en MILO. En el nivel $N_3$ ($\omega(E) = 3$), sector $c = 2$, la Sección~8.70 estudia el acoplamiento bidimensional $(a_q, a_r)$ en el \textbf{Subcaso~B}, donde $G_q, G_r, F > 0$, $z \neq 0$, $G_q a_q - G_r a_r = -4 F^3 z^2$ y $-4 F G_q G_r < M_q$ con $M_q = G_q a_q + 2 F^3 z^2$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema~\#1075 y sus cuatro motores.}
+
+Sean $G_q, G_r, F, z, a_q, a_r \in \mathbb{Z}$ tales que $0 < G_q$, $0 < G_r$, $0 < F$, $z \neq 0$, $-4 F G_q G_r < G_q a_q + 2 F^3 z^2$ y $G_q a_q - G_r a_r = -4 F^3 z^2$. Entonces:
+\begin{enumerate}
+\item \textbf{Teorema~\#1075 (\path{colas_acopladas_ar_negativo_subcaso_B}):}
+\begin{align*}
+a_r \le 0 &\Longrightarrow a_q < 0, \\
+a_r \le -2 F G_q &\Longrightarrow a_q < -2 F G_r, \\
+a_r \le -3 F G_q &\Longrightarrow 2 F^2 z^2 < G_q G_r \;\land\; G_q a_q + 2 F^3 z^2 < 0 \;\land\; -5 F G_r < a_q < -3 F G_r.
+\end{align*}
+\item \textbf{Motor~1 (\path{motor1_ley_escalon_k_y_cierre_borde_m4FGq_1075}):} para todo $k \in \mathbb{Z}$, $a_r \le -k F G_q \Rightarrow (a_q < -k F G_r \land 2 F^2 z^2 < (4 - k) G_q G_r)$, y cierre incondicional $-4 F G_q < a_r$.
+\item \textbf{Motor~2 (\path{motor2_disjuncion_franja_estrecha_y_suma_acoplada_1075}):} bajo $a_r \le -3 F G_q$, $\neg(a_q \le -5 F G_r)$, $-4 F G_q < a_r$ y $-8 F G_q G_r < G_q a_q + G_r a_r < -6 F G_q G_r$.
+\item \textbf{Motor~3 (\path{motor3_techo_cuadrado_completado_176_en_cola_negativa_1075}):} bajo $a_r \le -3 F G_q$, $(3 F G_r + 2 a_q)^2 < 49 (F G_r)^2$ y $16 (a_q + 2 F G_r)^2 + 32 (F G_r)^2 < 176 (F G_r)^2$.
+\item \textbf{Motor~4 (\path{motor4_testigo_interior_y_necesidad_hipotesis_1075}):} testigo interior $(1, 3, 1, 1, -13, -3)$ y contraejemplos de necesidad para \path{hM_lo} y $z \neq 0$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#1075 y sus motores cierran incondicionalmente el borde $a_r \le -4 F G_q$ y confinan la cola $a_r \le -3 F G_q$ al corredor abierto $-5 F G_r < a_q < -3 F G_r$ con $M_q < 0$ y $2 F^2 z^2 < G_q G_r$. No cierran por sí solos la parte interior restante del polígono $(a_q, a_r)$, ni el cierre global de $N_3$, ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Paso 1: Demostración completa del Teorema \#1075 (\texttt{colas\_acopladas\_ar\_negativo\_subcaso\_B})}
+
+Como $z \neq 0$, tenemos $z^2 > 0$. Combinando con $F > 0$, resulta $0 < 2 F^3 z^2 < 4 F^3 z^2$. De la ecuación de acoplamiento $G_q a_q - G_r a_r = -4 F^3 z^2$ despejamos $G_q a_q = G_r a_r - 4 F^3 z^2$ y la identidad dual:
+\[
+M_q := G_q a_q + 2 F^3 z^2 = G_r a_r - 2 F^3 z^2.
+\]
+\begin{enumerate}
+\item \textbf{Rama $a_r \le 0$:} multiplicando por $G_r > 0$ obtenemos $G_r a_r \le 0$, luego $G_q a_q = G_r a_r - 4 F^3 z^2 < 0$. Como $G_q > 0$, se sigue necesariamente $a_q < 0$.
+\item \textbf{Rama $a_r \le -2 F G_q$:} multiplicando por $G_r > 0$ obtenemos $G_r a_r \le -2 F G_q G_r$. Restando $4 F^3 z^2 > 0$ resulta $G_q a_q < -2 F G_q G_r = G_q (-2 F G_r)$. Cancelando $G_q > 0$ se concluye $a_q < -2 F G_r$.
+\item \textbf{Rama $a_r \le -3 F G_q$:} multiplicando por $G_r > 0$ resulta $G_r a_r \le -3 F G_q G_r$.
+\begin{itemize}
+\item De la cota inferior \path{hM_lo} y la identidad dual $M_q = G_r a_r - 2 F^3 z^2$:
+\[
+-4 F G_q G_r < G_r a_r - 2 F^3 z^2 \le -3 F G_q G_r - 2 F^3 z^2 \;\Longrightarrow\; 2 F^3 z^2 < F G_q G_r.
+\]
+Cancelando $F > 0$ se obtiene la primera conclusión: $2 F^2 z^2 < G_q G_r$.
+\item Como $F G_q G_r > 0$ y $2 F^3 z^2 > 0$, se sigue $M_q = G_r a_r - 2 F^3 z^2 \le -3 F G_q G_r - 2 F^3 z^2 < 0$, obteniendo la segunda conclusión.
+\item Para la cota inferior de $a_q$, combinando $-4 F G_q G_r < G_q a_q + 2 F^3 z^2$ con $2 F^3 z^2 < F G_q G_r$:
+\[
+-5 F G_q G_r = -4 F G_q G_r - F G_q G_r < G_q a_q \;\Longrightarrow\; -5 F G_r < a_q.
+\]
+\item Para la cota superior de $a_q$, de $G_q a_q = G_r a_r - 4 F^3 z^2 < -3 F G_q G_r$ se cancela $G_q > 0$ y resulta $a_q < -3 F G_r$.
+\end{itemize}
+\end{enumerate}
+
+\section{Paso 2: Motor 1 (ley paramétrica de escalón $k$ y cierre del borde $a_r \le -4 F G_q$)}
+
+Sea $k \in \mathbb{Z}$ arbitrario y supóngase $a_r \le -k F G_q$. Multiplicando por $G_r > 0$ resulta $G_r a_r \le -k F G_q G_r$, de modo que $G_q a_q = G_r a_r - 4 F^3 z^2 < -k F G_q G_r$, y cancelando $G_q > 0$ queda $a_q < -k F G_r$. Además, de $-4 F G_q G_r < G_r a_r - 2 F^3 z^2 \le -k F G_q G_r - 2 F^3 z^2$ se despeja $2 F^3 z^2 < (4 - k) F G_q G_r$, y cancelando $F > 0$:
+\[
+2 F^2 z^2 < (4 - k) G_q G_r.
+\]
+Para probar el cierre incondicional $-4 F G_q < a_r$, supóngase por contradicción que $a_r \le -4 F G_q$. Aplicando la ley paramétrica con $k = 4$ se obtiene $2 F^2 z^2 < (4 - 4) G_q G_r = 0$, en contradicción directa con $2 F^2 z^2 > 0$. La Tabla~1 sintetiza los escalones enteros clave de la mitad negativa.
+
+\begin{center}
+\tablacaption{Tabla 1: Cascada de escalones $k \in \{0, 1, 2, 3, 4\}$ en la mitad negativa de Subcaso B (Motor 1).}
+{\small
+\begin{tabular}{cccc}
+\hline
+Escalón $k$ & Hipótesis en $a_r$ & Consecuencia en $a_q$ & Cota inducida en $2 F^2 z^2$ \\
+\hline
+$0$ & $a_r \le 0$ & $a_q < 0$ & $2 F^2 z^2 < 4 G_q G_r$ \\
+$1$ & $a_r \le -F G_q$ & $a_q < -F G_r$ & $2 F^2 z^2 < 3 G_q G_r$ \\
+$2$ & $a_r \le -2 F G_q$ & $a_q < -2 F G_r$ & $2 F^2 z^2 < 2 G_q G_r$ \\
+$3$ & $a_r \le -3 F G_q$ & $-5 F G_r < a_q < -3 F G_r$ & $2 F^2 z^2 < G_q G_r$ \\
+$4$ & $a_r \le -4 F G_q$ & Imposible (cerrado) & $2 F^2 z^2 < 0$ (contradicción) \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\section{Paso 3: Motores 2 y 3 (disyunción de la franja estrecha y techo cuadrático $176$)}
+
+Supóngase $a_r \le -3 F G_q$. Por el Teorema~\#1075 se tiene $-5 F G_r < a_q < -3 F G_r$, lo que implica inmediatamente $\neg(a_q \le -5 F G_r)$: la cola negativa $a_r \le -3 F G_q$ nunca interseca la franja estrecha $a_q \le -5 F G_r$ de la Sección~8.67. Combinando con el Motor~1, $a_r$ queda pinzado en $-4 F G_q < a_r \le -3 F G_q$. Además, como $G_q a_q + G_r a_r = 2(G_q a_q + 2 F^3 z^2) = 2 M_q$, de $-4 F G_q G_r < M_q$ resulta $-8 F G_q G_r < G_q a_q + G_r a_r$, y de $G_r a_r \le -3 F G_q G_r$ junto con $G_q a_q < -3 F G_q G_r$ resulta $G_q a_q + G_r a_r < -6 F G_q G_r$, completando el Motor~2.
+
+Para el Motor~3, denotemos $H = F G_r > 0$. De $-5 H < a_q < -3 H$ se siguen dos encajonamientos exactos:
+\begin{align*}
+-7 H < 3 H + 2 a_q < -3 H &\Longrightarrow (3 H + 2 a_q)^2 < 49 H^2, \\
+-3 H < a_q + 2 H < -H &\Longrightarrow (a_q + 2 H)^2 < 9 H^2.
+\end{align*}
+Multiplicando la segunda desigualdad por $16$ y sumando $32 H^2$ se obtiene el techo cuadrático exacto de la Sección~8.66:
+\[
+16 (a_q + 2 F G_r)^2 + 32 (F G_r)^2 < (16 \cdot 9 + 32)(F G_r)^2 = 176 (F G_r)^2.
+\]
+
+\section{Paso 4: Motor 4 (testigo interior exacto y necesidad de hipótesis)}
+
+El Motor~4 certifica mediante aritmética entera exacta tres testigos explícitos:
+\begin{enumerate}
+\item \textbf{Testigo interior en $a_r \le -3 F G_q$:} $(G_q, G_r, F, z, a_q, a_r) = (1, 3, 1, 1, -13, -3)$ cumple $G_q a_q - G_r a_r = -13 + 9 = -4 = -4 F^3 z^2$, $M_q = -11 \in (-12, 0)$, $a_r = -3 \le -3 F G_q$, $2 F^2 z^2 = 2 < 3 = G_q G_r$, $-15 < -13 < -9$, y $16(-13 + 6)^2 + 32 \cdot 9 = 1\,072 < 1\,584 = 176 \cdot 9$.
+\item \textbf{Necesidad de \path{hM_lo}:} $(1, 1, 1, 1, -7, -3)$ satisface $G_q a_q - G_r a_r = -4$ y $a_r = -3 \le -3 F G_q$, pero viola \path{hM_lo} ($M_q = -5 \not> -4$) y falla la cota $-5 F G_r < a_q$ ($-5 \not< -7$).
+\item \textbf{Necesidad de $z \neq 0$:} $(1, 1, 1, 0, 0, 0)$ satisface todas las hipótesis salvo $z \neq 0$, pero $a_r = 0 \le 0$ no implica $a_q < 0$.
+\end{enumerate}
+
+\begin{center}
+\tablacaption{Tabla 2: Resumen exacto de los testigos certificados en el Motor 4.}
+{\small
+\begin{tabular}{p{3.4cm}p{3.8cm}p{6.6cm}}
+\hline
+Testigo & $(G_q, G_r, F, z, a_q, a_r)$ & Evaluación aritmética exacta \\
+\hline
+Interior ($a_r \le -3 F G_q$) & $(1, 3, 1, 1, -13, -3)$ & $M_q = -11 \in (-12, 0)$, $2 < 3$, $-15 < -13 < -9$ \\
+Falla sin \path{hM_lo} & $(1, 1, 1, 1, -7, -3)$ & $G_q a_q - G_r a_r = -4$, $M_q = -5 \not> -4$, $-5 \not< -7$ \\
+Falla sin $z \neq 0$ & $(1, 1, 1, 0, 0, 0)$ & $G_q a_q - G_r a_r = 0$, $M_q = 0 > -4$, $a_q = 0 \not< 0$ \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\section{Paso 5: Interpretación geométrica en coordenadas normalizadas $(t_q, t_r)$}
+
+Dividiendo las desigualdades enteras del Teorema~\#1075 y de los Motores~1--3 por $F G_q G_r > 0$, definimos las coordenadas normalizadas $t_q = a_q / (F G_r)$, $t_r = a_r / (F G_q)$ y el parámetro de desplazamiento $\delta = F^2 z^2 / (G_q G_r) > 0$. La identidad de acoplamiento y la cota inferior \path{hM_lo} adoptan la forma adimensional:
+\[
+t_r - t_q = 4\delta > 0, \qquad t_q + 2\delta = t_r - 2\delta > -4, \qquad t_q + t_r = 2(t_q + 2\delta) > -8.
+\]
+Esta representación geométrica clasifica de forma exhaustiva la mitad negativa $t_r \le 0$ del polígono de Subcaso~B en tres regiones disjuntas (resumidas en la Tabla~3):
+\begin{enumerate}
+\item \textbf{Región cerrada ($t_r \le -4$):} vacía por el Motor~1, pues $t_r > -4 + 2\delta > -4$.
+\item \textbf{Cola acoplada ($-4 < t_r \le -3$):} por el Teorema~\#1075 y los Motores~2--3, todo punto satisface $0 < \delta < 1/2$, $M_q < 0$, $-5 < t_q < -3$, $-8 < t_q + t_r < -6$, y el techo cuadrático $16(t_q + 2)^2 + 32 < 176$. El testigo del Motor~4 $(G_q, G_r, F, z, a_q, a_r) = (1, 3, 1, 1, -13, -3)$ corresponde exactamente al punto interior $(t_q, t_r, \delta) = (-13/3,\; -3,\; 1/3)$, donde $t_r - t_q = 4/3 = 4\delta$, $t_q + t_r = -22/3 \in (-8, -6)$ y $16(-7/3)^2 + 32 = 1072/9 < 176$.
+\item \textbf{Interior negativo ($-3 < t_r \le 0$):} por el Teorema~\#1075, $t_q < 0$ (y si $t_r \le -2$, entonces $t_q < -2$), quedando conectado con las ventanas interiores de la Sección~8.65.
+\end{enumerate}
+
+\begin{center}
+\tablacaption{Tabla 3: Mapa de regiones de la mitad negativa $t_r \le 0$ en el Subcaso B.}
+{\small
+\begin{tabular}{p{2.7cm}p{3.6cm}p{3.5cm}p{4.0cm}}
+\hline
+Región en $t_r$ & Cota sobre $t_q$ & Cota sobre $\delta$ & Estado estructural \\
+\hline
+$t_r \le -4$ & Ninguna (vacía) & $\delta < 0$ (absurdo) & Cerrada (Motor~1) \\
+$-4 < t_r \le -3$ & $-5 < t_q < -3$ & $0 < \delta < 1/2$ & Techo $< 176$ (Motor~3) \\
+$-3 < t_r \le -2$ & $t_q < -2$ & $0 < \delta < 1$ & Ventana interior (8.65) \\
+$-2 < t_r \le 0$ & $t_q < 0$ & $0 < \delta < 1$ & Ventana interior (8.65) \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+En particular, la envolvente geométrica de la cola $-4 < t_r \le -3$ en el plano $(t_q, t_r)$ es el triángulo abierto-cerrado delimitado por las tres rectas $t_r = -3$ (borde superior), $t_q = t_r$ ($\delta = 0$, borde derecho) y $t_q + t_r = -8$ (borde inferior izquierdo). Sus tres vértices exactos son $(-3, -3)$, $(-4, -4)$ y $(-5, -3)$, todos ellos excluidos por las desigualdades estrictas $\delta > 0$ y $t_q + t_r > -8$. En consecuencia, la coordenada $t_q$ alcanza su ínfimo $-5$ únicamente en el vértice límite $(-5, -3)$ (donde $\delta \to 1/2$), confirmando tanto la optimalidad del piso $-5 F G_r < a_q$ como la separación estricta respecto de la franja estrecha $a_q \le -5 F G_r$. El testigo del Motor~4 $(-13/3, -3)$ ilustra explícitamente que el lado superior $t_r = -3$ es alcanzable en enteros con $t_q = -13/3 \in (-5, -3)$.
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete autocontenido compila en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) en Lean~4.36.0 + Mathlib sin errores ni advertencias:
+\begin{enumerate}
+\item \path{Teorema1075ColasAcopladas.lean} (\path{EXIT_CODE_1 = 0}): extracto puro de \path{colas_acopladas_ar_negativo_subcaso_B} desde \path{FORMAL_N3/PoligonoAcopladoSubcasoB_8_70.lean} (L57--L92).
+\item \path{Teorema1075ColasAcopladasVerificado.lean} (\path{EXIT_CODE_2 = 0}): certifica los cuatro motores estructurales y \path{teorema_maestro_1075}.
+\end{enumerate}
+
+\begin{center}
+\tablacaption{Tabla 4: Correspondencia de declaraciones certificadas en Lean 4.36.0 + Mathlib.}
+{\small
+\begin{tabular}{p{5.5cm}p{5.7cm}p{3.3cm}}
+\hline
+Declaración Lean~4 & Contenido matemático & Axiomas \\
+\hline
+\path{colas_acopladas_ar_negativo_subcaso_B} & Teorema~\#1075: cascadas $a_r \le 0, -2 F G_q, -3 F G_q$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor1_ley_escalon_k_y_cierre_borde_m4FGq_1075} & Motor~1: ley paramétrica escalón $k$ y cierre $-4 F G_q < a_r$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor2_disjuncion_franja_estrecha_y_suma_acoplada_1075} & Motor~2: disyunción $\neg(a_q \le -5 F G_r)$ y corredor $(-8, -6)$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor3_techo_cuadrado_completado_176_en_cola_negativa_1075} & Motor~3: techos $< 49$ y $< 176$ en la cola $a_r \le -3 F G_q$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor4_testigo_interior_y_necesidad_hipotesis_1075} & Motor~4: testigo $(1, 3, 1, 1, -13, -3)$ y necesidad de hipótesis. & \path{propext}, \path{Quot.sound} \\
+\path{teorema_maestro_1075} & Conjunción certificada del Teorema~\#1075 y sus 4 motores. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+Todas las declaraciones dependen exclusivamente de axiomas estándar, con \path{0 sorry}, \path{0 sorryAx} y sin \path{native_decide}. La verificación simbólica independiente en Python/SymPy confirmó todas las desigualdades y testigos (\path{SYMPY_ALL_OK}). Como alcance honesto, el Teorema~\#1075 y sus motores cierran incondicionalmente el borde $a_r \le -4 F G_q$ y acotan la cola $a_r \le -3 F G_q$ en el Subcaso~B de $c = 2$, sin cerrar por sí solos el interior restante del polígono, el cierre global de $N_3$ ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}
